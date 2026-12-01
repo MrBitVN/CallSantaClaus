@@ -316,7 +316,7 @@ class AudioCallViewController: UIViewController {
 
             promptHintLabel.text = "Answer Santa Claus:"
             option1Button.setTitle("⭐ Yes, hello Santa!", for: .normal)
-            option2Button.setTitle("🎅 I hear you loud!", for: .normal)
+            option2Button.setTitle("🎅 I hear you loud and clear!", for: .normal)
             childInteractionContainer.isHidden = false
 
             startPauseTimer(seconds: 5) { [weak self] in
