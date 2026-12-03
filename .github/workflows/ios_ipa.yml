@@ -1,0 +1,72 @@
+name: Build iOS IPA (Swift Native)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios_ipa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios-ipa:
+    name: Build & Package iOS IPA (100% Swift)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Xcode & Swift Environment
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build iOS App Binary (Release, iphoneos arm64)
+        run: |
+          xcodebuild clean build \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            BUILD_DIR=ios/build
+
+      - name: Package Sideloadable IPA (Payload/App.app)
+        run: |
+          APP_PATH=$(find ios/build -name "App.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: App.app not found!"
+            exit 1
+          fi
+          echo "Found compiled app at: $APP_PATH"
+          rm -rf Payload "$GITHUB_WORKSPACE/SantaCall_Magic.ipa"
+          mkdir -p Payload
+          cp -r "$APP_PATH" Payload/
+          zip -r "$GITHUB_WORKSPACE/SantaCall_Magic.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/SantaCall_Magic.ipa"
+          unzip -l "$GITHUB_WORKSPACE/SantaCall_Magic.ipa" | head -n 25
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SantaCall-iOS-IPA-Direct
+          path: SantaCall_Magic.ipa
+          retention-days: 30
+
+      - name: Publish Dedicated iOS IPA Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-latest
+          name: SantaCall Magic iOS IPA (100% Swift Native)
+          body: |
+            Dedicated iOS `.ipa` build (100% Swift / UIKit / AVFoundation — NO Flutter):
+            - Download `SantaCall_Magic.ipa` and install via Sideloadly, AltStore, TrollStore, or Scarlet.
+          files: SantaCall_Magic.ipa
+          draft: false
+          prerelease: false
