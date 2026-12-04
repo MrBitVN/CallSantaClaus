@@ -87,7 +87,7 @@
                 android:id="@+id/ivSantaAvatar"
                 android:layout_width="140dp"
                 android:layout_height="140dp"
-                android:src="@drawable/splash"
+                android:src="@drawable/santa_avatar"
                 android:scaleType="centerCrop" />
 
             <!-- Listening / Speaking Badge -->

@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -12,7 +12,7 @@ import com.santacall.magic.audio.SoundManager
 import java.io.File
 import java.io.FileOutputStream
 
-class VideoCallActivity : Activity() {
+class VideoCallActivity : AppCompatActivity() {
 
     private lateinit var videoViewSanta: VideoView
     private lateinit var tvVideoTimer: TextView

@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
@@ -8,7 +8,7 @@ import android.widget.TextView
 import com.santacall.magic.audio.SoundManager
 import com.santacall.magic.models.ChildProfile
 
-class IncomingCallActivity : Activity() {
+class IncomingCallActivity : AppCompatActivity() {
 
     private lateinit var tvIncomingTitle: TextView
     private lateinit var tvIncomingCallerName: TextView

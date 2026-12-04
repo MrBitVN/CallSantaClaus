@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -10,7 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.santacall.magic.models.ChildProfile
 
-class MainActivity : Activity() {
+class MainActivity : AppCompatActivity() {
 
     private lateinit var tvHeroGreeting: TextView
     private lateinit var tvNiceListBadge: TextView

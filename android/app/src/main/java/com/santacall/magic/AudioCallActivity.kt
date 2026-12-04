@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -13,7 +13,7 @@ import android.widget.TextView
 import com.santacall.magic.audio.SoundManager
 import com.santacall.magic.models.ChildProfile
 
-class AudioCallActivity : Activity() {
+class AudioCallActivity : AppCompatActivity() {
 
     private enum class CallStage {
         TURN1_OPENING,

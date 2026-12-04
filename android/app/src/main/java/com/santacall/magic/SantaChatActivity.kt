@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -13,7 +13,7 @@ import android.widget.TextView
 import com.santacall.magic.audio.SoundManager
 import com.santacall.magic.models.ChildProfile
 
-class SantaChatActivity : Activity() {
+class SantaChatActivity : AppCompatActivity() {
 
     private lateinit var btnBackFromChat: Button
     private lateinit var scrollChat: ScrollView

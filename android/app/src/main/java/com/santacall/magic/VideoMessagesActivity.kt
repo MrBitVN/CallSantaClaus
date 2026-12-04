@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.app.Dialog
 import android.net.Uri
 import android.os.Bundle
@@ -11,7 +11,7 @@ import android.widget.VideoView
 import java.io.File
 import java.io.FileOutputStream
 
-class VideoMessagesActivity : Activity() {
+class VideoMessagesActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

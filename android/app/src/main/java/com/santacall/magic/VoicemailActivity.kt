@@ -1,6 +1,6 @@
 package com.santacall.magic
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
@@ -8,7 +8,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.santacall.magic.audio.SoundManager
 
-class VoicemailActivity : Activity() {
+class VoicemailActivity : AppCompatActivity() {
 
     private lateinit var btnBackFromVoicemail: Button
     private lateinit var tvDialNumber: TextView
