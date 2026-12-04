@@ -7,7 +7,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme.NoActionBar">
+        android:theme="@style/AppTheme">
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
@@ -23,42 +23,6 @@
             </intent-filter>
 
         </activity>
-
-        <!-- Native Activities -->
-        <activity
-            android:name=".AudioCallActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".IncomingCallActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".VideoCallActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".ParentSettingsActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".VoicemailActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".SantaChatActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
-
-        <activity
-            android:name=".VideoMessagesActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBarLaunch" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

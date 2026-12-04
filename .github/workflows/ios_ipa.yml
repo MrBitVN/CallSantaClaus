@@ -5,6 +5,8 @@ on:
     branches: [ main ]
     paths:
       - 'ios/**'
+      - 'src/**'
+      - 'public/**'
       - '.github/workflows/ios_ipa.yml'
   workflow_dispatch:
 
@@ -18,6 +20,18 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Build Web Bundle & Sync iOS
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
 
       - name: Verify Xcode & Swift Environment
         run: |
@@ -53,7 +67,6 @@ jobs:
           cp -r "$APP_PATH" Payload/
           zip -r "$GITHUB_WORKSPACE/SantaCall_Magic.ipa" Payload
           ls -lh "$GITHUB_WORKSPACE/SantaCall_Magic.ipa"
-          unzip -l "$GITHUB_WORKSPACE/SantaCall_Magic.ipa" | head -n 25
 
       - name: Upload iOS IPA Artifact
         uses: actions/upload-artifact@v4
@@ -68,7 +81,7 @@ jobs:
           tag_name: ios-latest
           name: SantaCall Magic iOS IPA (100% Swift Native)
           body: |
-            Dedicated iOS `.ipa` build (100% Swift / UIKit / AVFoundation — NO Flutter):
+            Dedicated iOS `.ipa` build (100% English + Realistic Santa Voice — NO Flutter):
             - Download `SantaCall_Magic.ipa` and install via Sideloadly, AltStore, TrollStore, or Scarlet.
           files: SantaCall_Magic.ipa
           draft: false
